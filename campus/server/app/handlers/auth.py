@@ -140,12 +140,17 @@ def me(db: DbSession, user: User = Depends(get_current_user)):
 
   return {
     "success": True,
-    "data": {
+    "user": {
       "id": user.id,
       "name": user.name,
       "email": user.email,
+      "role": user.role,
       "is_active": user.is_active,
       "avatar": user.avatar,
-      "college": college
+      "college": {
+        "id": college.id,
+        "name": college.name,
+        "logo_url": college.logo_file.url
+      }
     }
   }

@@ -1,14 +1,32 @@
-import Link from "next/link";
-import React from "react";
+"use client";
 
 const Page = () => {
   return (
-    <div>
-      Dashboard page
-      <br />
-      <Link href="/dashboard/events">Evnets</Link>
-      <br />
-      <Link href="/dashboard/posts">Posts</Link>
+    <div className="flex flex-wrap gap-5">
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
+      <div className="h-16 w-6 bg-amber-600"></div>
     </div>
   );
 };
