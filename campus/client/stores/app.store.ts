@@ -1,19 +1,5 @@
+import { IUser } from "@/types";
 import { create } from "zustand";
-
-interface ICollege {
-  id: string;
-  name: string;
-  logo_url: string;
-}
-
-interface IUser {
-  id: string;
-  name: string;
-  email: string;
-  avatar: string | null;
-  is_active: boolean;
-  college: ICollege;
-}
 
 interface IAppStore {
   user: IUser | null;

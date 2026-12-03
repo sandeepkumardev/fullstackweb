@@ -1,34 +1,90 @@
 import { useAppStore } from "@/stores/app.store";
-import { SidebarClose } from "lucide-react";
+import { cn } from "cn";
+import { X } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { sidebarConfig } from "@/lib/sidebarConfig";
+import { IRole } from "@/types";
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Sidebar = () => {
-  const { sidebar, setSidebar } = useAppStore();
+  const { user, sidebar, setSidebar } = useAppStore();
 
+  if (!user) return;
   return (
     <>
-      <div className="hidden sm:block p-2 py-4 border-r-[0.5px] h-[calc(100vh-60px)] bg-white w-50">
-        <SidebarContent />
+      {/* desktop  */}
+      <div className="border-r-[0.5px] h-[calc(100vh-60px)] bg-white w-50 -ml-50 sm:ml-0 transition-all duration-300">
+        <SidebarContent role={user?.role} />
       </div>
 
+      {/* mobile */}
       <div
-        className={`${sidebar ? "block" : "hidden"} sm:hidden bg-black/80 fixed left-0 top-0 h-screen w-screen`}
+        className={`${sidebar ? "opacity-100 visible" : "opacity-0 invisible delay-150"} transition-all duration-300 sm:opacity-0 sm:invisible bg-black/80 fixed left-0 top-0 h-screen w-screen`}
         onClick={() => setSidebar(false)}
       >
-        <div className="w-50 h-screen border-r-[0.5px] bg-white" onClick={(e) => e.stopPropagation()}>
-          <div className="border-b-[0.5px] h-15 p-2 flex justify-end items-center">
-            <SidebarClose onClick={() => setSidebar(false)} className="" />
+        <div
+          className={cn([
+            "w-50 h-screen border-r-[0.5px] bg-white",
+            sidebar ? "translate-x-0" : "-translate-x-100",
+            "transition-all, duration-300",
+          ])}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="border-b-[0.5px] h-15 p-2 flex justify-between items-center">
+            <div className="flex gap-2 items-center">
+              <Avatar>
+                <AvatarImage src={user?.college.logo_url} />
+                <AvatarFallback>{user?.college.name[0].toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <h2>{user?.college.name}</h2>
+            </div>
+            <X onClick={() => setSidebar(false)} className="cursor-pointer" />
           </div>
-          <div className="p-2 py-2">
-            <SidebarContent />
-          </div>
+          <SidebarContent role={user?.role} />
         </div>
       </div>
     </>
   );
 };
 
-const SidebarContent = () => {
-  return <div>sidebar</div>;
+const SidebarContent = ({ role }: { role: IRole }) => {
+  const pathname = usePathname();
+  const navigation = sidebarConfig[role];
+  return (
+    <div className="p-2">
+      <Accordion multiple defaultValue={navigation.map((n) => n.title)}>
+        {navigation.map((nav) => (
+          <AccordionItem key={`${role}_${nav.title}`} value={nav.title}>
+            {nav.title !== "Main" && (
+              <AccordionTrigger className={"text-md py-2 hover:no-underline"}>{nav.title}</AccordionTrigger>
+            )}
+            <AccordionContent className={"flex flex-col gap-1"}>
+              {nav.items.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <Link
+                    href={item.href}
+                    key={item.href}
+                    className={cn([
+                      "hover:bg-gray-800 hover:cursor-pointer hover:text-white! rounded-lg px-4 py-2 no-underline!",
+                      pathname === item.href ? "bg-gray-900 text-white" : "",
+                      "flex items-center gap-2",
+                    ])}
+                  >
+                    <Icon className="h-5" /> {item.label}
+                  </Link>
+                );
+              })}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  );
 };
 
 export default Sidebar;
