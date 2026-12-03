@@ -29,6 +29,7 @@ export default function RegisterCollegePage() {
     resolver: zodResolver(registerCollegeSchema),
     defaultValues: {
       collegeName: "",
+      shortName: "",
       collegeEmail: "",
       website: "",
       phone: "",
@@ -50,6 +51,7 @@ export default function RegisterCollegePage() {
     const formData = new FormData();
 
     formData.append("collegeName", data.collegeName);
+    formData.append("shortName", data.shortName);
     formData.append("collegeEmail", data.collegeEmail);
     formData.append("website", data.website);
     formData.append("phone", data.phone);
@@ -93,7 +95,7 @@ export default function RegisterCollegePage() {
       toast.add({
         type: "success",
         title: json.message || "College register successfully!",
-        description: "Use your email & password for singin",
+        description: `Use owner email (${getValues().ownerEmail}) to signin.`,
       });
       router.push("/signin");
     } catch (error) {

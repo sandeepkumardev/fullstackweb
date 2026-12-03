@@ -16,7 +16,8 @@ class College(Base):
 
   __table_args__ = (
     UniqueConstraint("email", name="uq_colleges_email"),
-    UniqueConstraint("slug", name="uq_colleges_slug")
+    UniqueConstraint("slug", name="uq_colleges_slug"),
+    UniqueConstraint("short_name", name="uq_colleges_short_name"),
   )
 
   id: Mapped[uuid.UUID] = mapped_column(
@@ -28,6 +29,9 @@ class College(Base):
     String(150),
     nullable=False
   )
+
+  short_name: Mapped[str] = mapped_column(String(25), nullable=False)
+
   slug: Mapped[str] = mapped_column(
     String(150),
     index=True,

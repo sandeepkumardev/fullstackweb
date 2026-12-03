@@ -44,6 +44,10 @@ const CollegeInfo = ({
           />
         </div>
         <div className="space-y-1.5">
+          <Label htmlFor="short-name">College short name</Label>
+          <InputField id="short-name" placeholder="MSC" name="shortName" register={register} errors={errors} />
+        </div>
+        <div className="space-y-1.5">
           <Label htmlFor="college-email">College email</Label>
           <InputField
             id="college-email"
@@ -61,7 +65,7 @@ const CollegeInfo = ({
           <Label htmlFor="phone">Phone</Label>
           <InputField id="phone" placeholder="Enter college phone number" register={register} name="phone" errors={errors} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="address">Address</Label>
           <InputField id="address" placeholder="Enter college address" register={register} name="address" errors={errors} />
         </div>

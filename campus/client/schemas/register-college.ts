@@ -27,6 +27,12 @@ export const registerCollegeSchema = z
       .trim()
       .min(1, { message: "College name is required" })
       .min(3, { message: "College name is too short" }),
+    shortName: z
+      .string()
+      .trim()
+      .min(1, { message: "College short name is required" })
+      .min(3, { message: "College short name is too short" })
+      .max(25, { message: "Short name is too large" }),
     collegeEmail: z.string().trim().email({ message: "Invalid email" }),
     website: z.string().trim().url({ message: "Website is invalid" }),
     phone: z.string().trim().min(1, { message: "Phone is required" }).min(10, { message: "Phone is too short" }),

@@ -16,7 +16,7 @@ const Sidebar = () => {
   return (
     <>
       {/* desktop  */}
-      <div className="border-r-[0.5px] h-[calc(100vh-60px)] bg-white w-50 -ml-50 sm:ml-0 transition-all duration-300">
+      <div className="border-r-[0.5px] h-[calc(100vh-60px)] bg-white w-64 -ml-64 sm:ml-0 transition-all duration-300">
         <SidebarContent role={user?.role} />
       </div>
 
@@ -27,7 +27,7 @@ const Sidebar = () => {
       >
         <div
           className={cn([
-            "w-50 h-screen border-r-[0.5px] bg-white",
+            "w-[min(70%,280px)] h-screen border-r-[0.5px] bg-white",
             sidebar ? "translate-x-0" : "-translate-x-100",
             "transition-all, duration-300",
           ])}
@@ -39,7 +39,7 @@ const Sidebar = () => {
                 <AvatarImage src={user?.college.logo_url} />
                 <AvatarFallback>{user?.college.name[0].toUpperCase()}</AvatarFallback>
               </Avatar>
-              <h2>{user?.college.name}</h2>
+              <h2 className="line-clamp-2">{user?.college.short_name}</h2>
             </div>
             <X onClick={() => setSidebar(false)} className="cursor-pointer" />
           </div>

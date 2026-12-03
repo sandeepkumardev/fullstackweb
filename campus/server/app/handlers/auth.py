@@ -60,6 +60,7 @@ async def register_college_handler(
 
     college = College(
       name=form.collegeName,
+      short_name=form.shortName,
       slug=slug,
       email=form.collegeEmail,
       website=str(form.website),
@@ -82,7 +83,8 @@ async def register_college_handler(
       name=form.ownerName,
       email=form.ownerEmail,
       password_hash=passwordHash,
-      college_id=college.id
+      college_id=college.id,
+      role=UserRole.Owner
     )
 
     db.add(user)
@@ -132,7 +134,7 @@ def signin_handler(db: DbSession, body: SignInSchema):
 def me(db: DbSession, user: User = Depends(get_current_user)):
   college = db.scalar(select(College)
                       .options(
-                        load_only(College.name),
+                        load_only(College.name, College.short_name),
                         joinedload(College.logo_file).load_only(File.url)
                       )
                       .where(College.id == User.college_id)
@@ -150,6 +152,7 @@ def me(db: DbSession, user: User = Depends(get_current_user)):
       "college": {
         "id": college.id,
         "name": college.name,
+        "short_name": college.short_name,
         "logo_url": college.logo_file.url
       }
     }
