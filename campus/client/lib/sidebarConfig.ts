@@ -1,4 +1,4 @@
-import { IRole } from "@/types";
+import { UserRole } from "@/types";
 import {
   Building,
   Calendar,
@@ -45,8 +45,8 @@ export const sidebarConfig = {
       title: "Campus",
       items: [
         ...basicCampusRoutes.items,
-        { label: "Students", href: "/dashboard/people/students", icon: Users },
-        { label: "Teachers", href: "/dashboard/people/teachers", icon: GraduationCap },
+        { label: "Students", href: "/dashboard/students", icon: Users },
+        { label: "Teachers", href: "/dashboard/teachers", icon: GraduationCap },
       ],
     },
     {
@@ -91,7 +91,7 @@ export const sidebarConfig = {
     personalRoutes,
   ],
 } satisfies Record<
-  IRole,
+  UserRole,
   {
     title: string;
     items: {

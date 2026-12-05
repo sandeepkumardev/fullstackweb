@@ -3,7 +3,7 @@ import { cn } from "cn";
 import { X } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { sidebarConfig } from "@/lib/sidebarConfig";
-import { IRole } from "@/types";
+import { UserRole } from "@/types";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Link from "next/link";
@@ -50,7 +50,7 @@ const Sidebar = () => {
   );
 };
 
-const SidebarContent = ({ role }: { role: IRole }) => {
+const SidebarContent = ({ role }: { role: UserRole }) => {
   const pathname = usePathname();
   const navigation = sidebarConfig[role];
   return (

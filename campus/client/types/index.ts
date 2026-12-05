@@ -1,4 +1,4 @@
-export type IRole = "Owner" | "Teacher" | "Student";
+export type UserRole = "Owner" | "Teacher" | "Student";
 
 export interface ICollege {
   id: string;
@@ -11,7 +11,7 @@ export interface IUser {
   id: string;
   name: string;
   email: string;
-  role: IRole;
+  role: UserRole;
   avatar: string | null;
   is_active: boolean;
   college: ICollege;
