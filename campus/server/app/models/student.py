@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import Uuid, String, DateTime, ForeignKeyConstraint, UniqueConstraint, Boolean, Enum
+from sqlalchemy import Uuid, String, DateTime, ForeignKeyConstraint, UniqueConstraint, Boolean, Enum, ForeignKey
 import sqlalchemy as sa
 
 from app.models.base import Base
@@ -11,10 +11,15 @@ from app.models.enums import UserRole
 
 if TYPE_CHECKING:
   from app.models.college import College
+  from app.models.user import User
+  from app.models.course import Course
 
 class Student(Base):
   __tablename__ = "students"
 
+  __table_args__ = (
+    UniqueConstraint("roll_number", "college_id", name="uq_students_rollnumber_college"),
+  )
 
   id: Mapped[uuid.UUID] = mapped_column(
     Uuid(as_uuid=True), 
@@ -22,10 +27,14 @@ class Student(Base):
     default=uuid.uuid4
   )
 
-  rollNo:
+  semester: Mapped[str] = mapped_column(String, nullable=False)
+  roll_number: Mapped[str] = mapped_column(String, nullable=False)
+  enrollment_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
-  deparment: "cs"
+  user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
+  course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id"), nullable=False)
+  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), nullable=False)
 
-  year:
-
-
+  user: Mapped["User"] =  relationship("User", back_populates="student_profile")
+  course: Mapped["Course"] = relationship("Course", back_populates="students")
+  college: Mapped["College"] = relationship("College", back_populates="students")

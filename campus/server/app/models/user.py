@@ -11,6 +11,8 @@ from app.models.enums import UserRole
 
 if TYPE_CHECKING:
   from app.models.college import College
+  from app.models.student import Student
+  from app.models.teacher import Teacher
 
 class User(Base):
   __tablename__ = "users"
@@ -62,4 +64,8 @@ class User(Base):
     Uuid(as_uuid=True),
     nullable=False
   )
+
   college: Mapped["College"] = relationship("College", back_populates="users")
+
+  student_profile: Mapped["Student | None"] = relationship("Student", back_populates="user")
+  teacher_profile: Mapped["Teacher | None"] = relationship("Teacher", back_populates="user")

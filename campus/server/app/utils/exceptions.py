@@ -78,7 +78,7 @@ def handle_exception(exc: Exception):
     diagnostic = getattr(exc.orig, "diag", None)
     constraint_name = getattr(diagnostic, "constraint_name", None)
 
-    message = UNIQUE_CONSTRAINTS.get(constraint_name, "Database Error!")
+    message = UNIQUE_CONSTRAINTS.get(constraint_name, "Unique constraint Error!")
 
     raise HTTPException(
       status_code=409,
