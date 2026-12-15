@@ -29,7 +29,11 @@ class Student(Base):
 
   semester: Mapped[str] = mapped_column(String, nullable=False)
   roll_number: Mapped[str] = mapped_column(String, nullable=False)
-  enrollment_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+  enrollment_date: Mapped[datetime] = mapped_column(
+    DateTime(timezone=True), 
+    nullable=False, 
+    default=lambda: datetime.now(timezone.utc)
+  )
 
   user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
   course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id"), nullable=False)

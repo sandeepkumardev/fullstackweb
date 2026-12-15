@@ -8,11 +8,7 @@ from sqlalchemy import Uuid, String, DateTime, UniqueConstraint, ForeignKey
 from app.models.base import Base
 
 if TYPE_CHECKING:
-  from app.models.user import User
-  from app.models.file import File
-  from app.models.student import Student
-  from app.models.department import Department
-  from app.models.teacher import Teacher
+  from app.models import User, File, Student, Department, Teacher, Course
 
 class College(Base):
   __tablename__ = "colleges"
@@ -49,4 +45,5 @@ class College(Base):
   users: Mapped[list["User"]] = relationship("User", back_populates="college")
   students: Mapped[list["Student"]] = relationship("Student", back_populates="college")
   departments: Mapped[list["Department"]] = relationship("Department", back_populates="college")
+  courses: Mapped[list["Course"]] = relationship("Course", back_populates="college")
   teachers: Mapped[list["Teacher"]] = relationship("Teacher", back_populates="college")

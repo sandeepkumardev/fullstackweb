@@ -10,8 +10,7 @@ from app.models.base import Base
 from app.models.enums import UserRole
 
 if TYPE_CHECKING:
-  from app.models.department import Department
-  from app.models.student import Student
+  from app.models import Department, Student, College
 
 class Course(Base):
   __tablename__ = "courses"
@@ -30,6 +29,8 @@ class Course(Base):
   duration: Mapped[str] = mapped_column(String(50), nullable=False)
 
   department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"), nullable=False)
+  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), nullable=False)
 
   department: Mapped["Department"] = relationship("Department", back_populates="courses")
+  college: Mapped["College"] = relationship("College", back_populates="courses")
   students: Mapped[list["Student"]] = relationship("Student", back_populates="course")
