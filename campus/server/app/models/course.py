@@ -16,7 +16,7 @@ class Course(Base):
   __tablename__ = "courses"
 
   __table_args__ = (
-    UniqueConstraint("name", "department_id", name="uq_courses_name_department"),
+    UniqueConstraint("name", "college_id", name="uq_courses_college_name"),
   )
 
   id: Mapped[uuid.UUID] = mapped_column(

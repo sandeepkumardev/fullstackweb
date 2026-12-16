@@ -70,7 +70,7 @@ def create_teacher(
     user: User = Depends(require_roles(UserRole.Owner))
 ):
   try:
-    if body.password != body.confirmPassword:
+    if body.password != body.confirm_password:
       raise HTTPException(
         status_code=400,
         detail="Password do not match!"
@@ -88,12 +88,12 @@ def create_teacher(
         detail="Department not found!"
       )
 
-    passwordHash = password_hash.hash(body.password)
+    hashedPassword = password_hash.hash(body.password)
     
     newUser = User(
       name=body.name,
       email=body.email,
-      password_hash=passwordHash,
+      password_hash=hashedPassword,
       college_id=user.college_id,
       role=UserRole.Teacher
     )
@@ -127,7 +127,7 @@ def create_student(
   user: User = Depends(require_roles(UserRole.Owner, UserRole.Teacher))
 ):
   try:
-    if body.password != body.confirmPassword:
+    if body.password != body.confirm_password:
       raise HTTPException(
         status_code=400,
         detail="Password do not match!"
@@ -145,12 +145,12 @@ def create_student(
         detail="Course not found!"
       )
 
-    passwordHash = password_hash.hash(body.password)
+    hashedPassword = password_hash.hash(body.password)
     
     newUser = User(
       name=body.name,
       email=body.email,
-      password_hash=passwordHash,
+      password_hash=hashedPassword,
       college_id=user.college_id,
       role=UserRole.Student
     )

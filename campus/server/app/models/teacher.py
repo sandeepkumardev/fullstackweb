@@ -18,7 +18,7 @@ class Teacher(Base):
   __tablename__ = "teachers"
 
   __table_args__ = (
-    UniqueConstraint("employee_id", "college_id", name="uq_teachers_employee_college"),
+    UniqueConstraint("employee_id", "college_id", name="uq_teachers_college_employee"),
   )
 
   id: Mapped[uuid.UUID] = mapped_column(

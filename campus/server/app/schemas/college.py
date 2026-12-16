@@ -37,7 +37,7 @@ class CreateTeacher(BaseModel):
   name: str = Field(min_length=3, max_length=100)
   email: EmailStr
   password: str = Field(min_length=8, max_length=50)
-  confirmPassword: str = Field(min_length=8, max_length=50)
+  confirm_password: str = Field(min_length=8, max_length=50)
   employee_id: str
   designation: str = Field(min_length=3, max_length=100)
   department_id: UUID
@@ -46,7 +46,7 @@ class CreateTeacher(BaseModel):
     "name",
     "email",
     "password",
-    "confirmPassword",
+    "confirm_password",
     "designation",
     "employee_id",
     "department_id",
@@ -59,11 +59,20 @@ class CreateTeacher(BaseModel):
       raise ValueError("This field is required!")
     return value
 
+  @field_validator("password", "confirm_password", mode="before")
+  @classmethod
+  def validate_password(cls, value: str) -> str:
+      if not any(char.isupper() for char in value):
+          raise ValueError("Password must contain an uppercase letter")
+      if not any(char.isdigit() for char in value):
+          raise ValueError("Password must contain a number")
+      return value
+
 class CreateStudent(BaseModel):
   name: str = Field(min_length=3, max_length=100)
   email: EmailStr
   password: str = Field(min_length=8, max_length=50)
-  confirmPassword: str = Field(min_length=8, max_length=50)
+  confirm_password: str = Field(min_length=8, max_length=50)
   roll_number: str
   semester: str
   course_id: UUID
@@ -72,7 +81,7 @@ class CreateStudent(BaseModel):
     "name",
     "email",
     "password",
-    "confirmPassword",
+    "confirm_password",
     "roll_number",
     "semester",
     "course_id",
@@ -84,3 +93,12 @@ class CreateStudent(BaseModel):
     if not value:
       raise ValueError("This field is required!")
     return value
+
+  @field_validator("password", "confirm_password", mode="before")
+  @classmethod
+  def validate_password(cls, value: str) -> str:
+      if not any(char.isupper() for char in value):
+          raise ValueError("Password must contain an uppercase letter")
+      if not any(char.isdigit() for char in value):
+          raise ValueError("Password must contain a number")
+      return value
