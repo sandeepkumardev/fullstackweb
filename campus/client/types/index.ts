@@ -45,6 +45,6 @@ export interface IStudent {
   user: IUser;
   semester: string;
   roll_number: string;
-  enrollement_date: string;
+  enrollment_date: string;
   course: ICourse;
 }

@@ -39,7 +39,7 @@ export default function TeachersPage() {
     } catch (error) {
       toast.add({
         type: "error",
-        description: error.message || "someting went wrong!",
+        description: error instanceof Error ? error.message : "someting went wrong!",
       });
     }
   };
@@ -131,6 +131,9 @@ export default function TeachersPage() {
                             <DropdownMenuGroup>
                               <DropdownMenuItem>Profile</DropdownMenuItem>
                               <DropdownMenuItem>Edit</DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-500 focus:bg-red-100 focus:text-red-600">
+                                Delete
+                              </DropdownMenuItem>
                             </DropdownMenuGroup>
                           </DropdownMenuContent>
                         </DropdownMenu>

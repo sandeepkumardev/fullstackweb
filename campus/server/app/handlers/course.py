@@ -1,6 +1,7 @@
 from fastapi import Depends, HTTPException
 from pwdlib import PasswordHash
 from sqlalchemy import select
+from sqlalchemy.orm import joinedload
 
 from app.schemas.college import CreateCourse
 from app.dependencies.get_db import DbSession
@@ -10,6 +11,26 @@ from app.utils.exceptions import handle_exception
 from app.models.enums import UserRole
 
 password_hash = PasswordHash.recommended()
+
+def list_courses(
+    db:DbSession,
+    user: User = Depends(require_roles(UserRole.Owner))
+  ):
+  try:
+    courses = db.scalars(select(Course).options(
+      joinedload(Course.department).load_only(Department.name)
+    ).where(
+      Course.college_id == user.college_id
+    )).all()
+
+    return { 
+      "success": True, 
+      "message": "Courses fetched successfully!",
+      "data": courses
+    }
+  except Exception as exc:
+    db.rollback()
+    handle_exception(exc)
 
 def create_course(
     db: DbSession,
