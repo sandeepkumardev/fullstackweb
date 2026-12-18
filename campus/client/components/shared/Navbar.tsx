@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { fallbackText } from "@/lib/utils";
 import { useAppStore } from "@/stores/app.store";
 import { Menu } from "lucide-react";
 
@@ -15,7 +16,7 @@ const Navbar = () => {
         />
         <Avatar>
           <AvatarImage src={user?.college.logo_url} />
-          <AvatarFallback>{user?.college.name[0].toUpperCase()}</AvatarFallback>
+          <AvatarFallback>{fallbackText(user?.college.name)}</AvatarFallback>
         </Avatar>
         <h2 className="line-clamp-2 hidden sm:block">{user?.college.name}</h2>
         <h2 className="line-clamp-2 sm:hidden">{user?.college.short_name}</h2>
