@@ -87,6 +87,7 @@ export default function CoursesPage() {
                   <TableHead className="min-w-57.5">Course</TableHead>
                   <TableHead className="min-w-57.5">Duration</TableHead>
                   <TableHead className="min-w-50">Department</TableHead>
+                  <TableHead className="min-w-50">Total Students</TableHead>
                   <TableHead className="min-w-25">Action</TableHead>
                 </TableRow>
               </TableHeader>
@@ -98,6 +99,7 @@ export default function CoursesPage() {
                       <TableCell className="font-medium">{course.name}</TableCell>
                       <TableCell>{course.duration}</TableCell>
                       <TableCell>{course.department.name}</TableCell>
+                      <TableCell>{course.total_students}</TableCell>
                       <TableCell>
                         <DropdownMenu>
                           <DropdownMenuTrigger>

@@ -148,7 +148,7 @@ def me(db: DbSession, user: User = Depends(get_current_user)):
       "email": user.email,
       "role": user.role,
       "is_active": user.is_active,
-      "avatar": user.avatar,
+      "avatar_file": user.avatar_file,
       "college": {
         "id": college.id,
         "name": college.name,

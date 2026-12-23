@@ -1,11 +1,11 @@
 from fastapi import Depends
 from pwdlib import PasswordHash
-from sqlalchemy import select
+from sqlalchemy import select, func
 
 from app.schemas.college import CreateDepartment
 from app.dependencies.get_db import DbSession
 from app.dependencies.user import require_roles
-from app.models import User, Department
+from app.models import User, Department, Course
 from app.utils.exceptions import handle_exception
 from app.models.enums import UserRole
 
@@ -16,9 +16,23 @@ def list_departments(
     user: User = Depends(require_roles(UserRole.Owner))
   ):
   try:
-    departments = db.scalars(select(Department).where(
+    total_courses = select(func.count(Course.id)).where(Course.department_id == Department.id).scalar_subquery()
+
+    departments_res = db.execute(select(
+      Department, 
+      total_courses.label("total_courses")
+    ).where(
       Department.college_id == user.college_id
     )).all()
+
+    # list comprehension
+    departments = [
+      {
+        "id": department.id,
+        "name": department.name,
+        "total_courses": total_courses
+      } for department, total_courses in departments_res
+    ]
 
     return { 
       "success": True, 

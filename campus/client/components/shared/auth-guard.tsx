@@ -9,7 +9,7 @@ import { useAppStore } from "@/stores/app.store";
 type IStatus = "loading" | "authenticated" | "unauthenticated" | "error";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
-  const { setUser } = useAppStore();
+  const { setUser, setToken } = useAppStore();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -42,6 +42,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         }
 
         setUser(data.user);
+        setToken(token);
         if (active) setStatus("authenticated");
       } catch {
         if (active) setStatus("error");

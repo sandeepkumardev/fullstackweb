@@ -3,16 +3,14 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import Uuid, String, DateTime, ForeignKeyConstraint, UniqueConstraint, Boolean, Enum
+from sqlalchemy import Uuid, String, DateTime, ForeignKeyConstraint, UniqueConstraint, Boolean, Enum, ForeignKey
 import sqlalchemy as sa
 
 from app.models.base import Base
 from app.models.enums import UserRole
 
 if TYPE_CHECKING:
-  from app.models.college import College
-  from app.models.student import Student
-  from app.models.teacher import Teacher
+  from app.models import College, Student, Teacher, File
 
 class User(Base):
   __tablename__ = "users"
@@ -45,7 +43,7 @@ class User(Base):
     Enum(UserRole, native_enum=False),
     nullable=False,
   )
-  avatar: Mapped[str] = mapped_column(String, nullable=True)
+
   is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa.true())
 
   created_at: Mapped[datetime] = mapped_column(
@@ -60,10 +58,10 @@ class User(Base):
     nullable=False
   )
 
-  college_id: Mapped[uuid.UUID] = mapped_column(
-    Uuid(as_uuid=True),
-    nullable=False
-  )
+  avatar_file_id: Mapped[str | None] = mapped_column(ForeignKey("files.id"), nullable=True)
+  avatar_file: Mapped["File"] = relationship("File")
+
+  college_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
 
   college: Mapped["College"] = relationship("College", back_populates="users")
 

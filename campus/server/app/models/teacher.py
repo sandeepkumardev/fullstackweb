@@ -36,7 +36,7 @@ class Teacher(Base):
   )
 
   user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
-  department_id: Mapped[str] = mapped_column(ForeignKey("departments.id"), nullable=False)
+  department_id: Mapped[str] = mapped_column(ForeignKey("departments.id"), index=True, nullable=False)
   college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), nullable=False)
 
   user: Mapped["User"] =  relationship("User", back_populates="teacher_profile")

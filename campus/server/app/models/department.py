@@ -29,7 +29,7 @@ class Department(Base):
 
   name: Mapped[str] = mapped_column(String(200), nullable=False)
 
-  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), nullable=False)
+  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), index=True, nullable=False)
 
   college: Mapped["College"] = relationship("College", back_populates="departments")
   courses: Mapped[list["Course"]] = relationship("Course", back_populates="department")

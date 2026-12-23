@@ -28,8 +28,8 @@ class Course(Base):
   name: Mapped[str] = mapped_column(String(200), nullable=False)
   duration: Mapped[str] = mapped_column(String(50), nullable=False)
 
-  department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"), nullable=False)
-  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), nullable=False)
+  department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"), index=True, nullable=False)
+  college_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("colleges.id"), index=True, nullable=False)
 
   department: Mapped["Department"] = relationship("Department", back_populates="courses")
   college: Mapped["College"] = relationship("College", back_populates="courses")

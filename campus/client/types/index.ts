@@ -1,5 +1,11 @@
 export type UserRole = "Owner" | "Teacher" | "Student";
 
+export interface IFile {
+  url: string;
+  public_id: string;
+  resource_type: string;
+}
+
 export interface ICollege {
   id: string;
   name: string;
@@ -12,7 +18,7 @@ export interface IUser {
   name: string;
   email: string;
   role: UserRole;
-  avatar: string | null;
+  avatar_file: IFile | null;
   is_active: boolean;
   college: ICollege;
 }
@@ -30,6 +36,7 @@ export interface IDepartment {
   id: string;
   name: string;
   courses: ICourse[];
+  total_courses: number;
 }
 
 export interface ICourse {
@@ -38,6 +45,7 @@ export interface ICourse {
   duration: string;
   department: IDepartment;
   students: IStudent[];
+  total_students: number;
 }
 
 export interface IStudent {

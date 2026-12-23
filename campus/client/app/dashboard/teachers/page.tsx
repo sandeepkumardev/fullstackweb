@@ -18,15 +18,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAppStore } from "@/stores/app.store";
 
 export default function TeachersPage() {
+  const { token } = useAppStore();
   const [teachers, setTeachers] = useState<ITeacher[]>([]);
 
   const fetchData = async () => {
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/college/teachers`, {
         headers: {
-          authorization: `Bearer ${localStorage.getItem("token")}`,
+          authorization: `Bearer ${token}`,
         },
       });
       const data = await response.json();
@@ -104,7 +106,7 @@ export default function TeachersPage() {
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar>
-                            <AvatarImage src={teacher.user.avatar || ""} />
+                            <AvatarImage src={teacher.user?.avatar_file?.url || ""} />
                             <AvatarFallback>{fallbackText(teacher.user.name)}</AvatarFallback>
                           </Avatar>
 

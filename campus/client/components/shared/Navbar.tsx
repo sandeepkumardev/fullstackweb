@@ -23,7 +23,7 @@ const Navbar = () => {
       </div>
       <div className="flex gap-2 items-center cursor-pointer">
         <Avatar>
-          <AvatarImage src={user?.avatar || ""} />
+          <AvatarImage src={user?.avatar_file?.url || ""} />
           <AvatarFallback>{user?.name[0].toUpperCase()}</AvatarFallback>
         </Avatar>
         <div className="hidden sm:block">
