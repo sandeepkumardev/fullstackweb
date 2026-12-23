@@ -6,7 +6,7 @@ from sqlalchemy.orm import joinedload
 from app.schemas.college import CreateStudent
 from app.dependencies.get_db import DbSession
 from app.dependencies.user import require_roles
-from app.models import User, Course, Student
+from app.models import User, Course, Student, File
 from app.utils.exceptions import handle_exception
 from app.models.enums import UserRole
 
@@ -18,7 +18,10 @@ def list_students(
   ):
   try:
     students = db.scalars(select(Student).options(
-      joinedload(Student.user).load_only(User.name, User.avatar, User.email, User.is_active),
+      joinedload(Student.user)
+        .load_only(User.name, User.email, User.is_active)
+          .joinedload(User.avatar_file)
+            .load_only(File.url),
       joinedload(Student.course).load_only(Course.name)
     ).where(
       Student.college_id == user.college_id

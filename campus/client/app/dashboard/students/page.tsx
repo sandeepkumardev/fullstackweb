@@ -104,7 +104,7 @@ export default function StudentsPage() {
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar>
-                            <AvatarImage src={student.user.avatar || ""} />
+                            <AvatarImage src={student.user?.avatar_file?.url || ""} />
                             <AvatarFallback>{fallbackText(student.user.name)}</AvatarFallback>
                           </Avatar>
 
