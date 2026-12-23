@@ -4,9 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EllipsisVertical, Plus, Users } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ICourse } from "@/types";
 import { toast } from "@/components/ui/toast";
 import {
   DropdownMenu,
@@ -15,9 +14,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAppStore } from "@/stores/app.store";
 
 export default function CoursesPage() {
-  const [courses, setCourses] = useState<ICourse[]>([]);
+  const { courses, setCourses } = useAppStore();
 
   const fetchData = async () => {
     try {

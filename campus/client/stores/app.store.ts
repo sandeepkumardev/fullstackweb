@@ -1,4 +1,4 @@
-import { IDepartment, IUser } from "@/types";
+import { IDepartment, IUser, ICourse } from "@/types";
 import { create } from "zustand";
 
 interface IAppStore {
@@ -13,6 +13,9 @@ interface IAppStore {
 
   departments: IDepartment[];
   setDepartments: (data: IDepartment[]) => void;
+
+  courses: ICourse[];
+  setCourses: (data: ICourse[]) => void;
 }
 
 export const useAppStore = create<IAppStore>((set) => ({
@@ -27,4 +30,7 @@ export const useAppStore = create<IAppStore>((set) => ({
 
   departments: [],
   setDepartments: (data) => set({ departments: data }),
+
+  courses: [],
+  setCourses: (data) => set({ courses: data }),
 }));
